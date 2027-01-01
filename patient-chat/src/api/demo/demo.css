@@ -1,0 +1,6 @@
+/* Review tool, not part of the product UI */
+.demo-tab { position: fixed; z-index: 60; left: 0; top: 50%; writing-mode: vertical-rl; padding: 12px 6px; border: 0; border-radius: 0 12px 12px 0; background: #14213D; color: #fff; font: 600 12px/18px Vazirmatn, sans-serif; cursor: pointer; }
+.demo-list { position: fixed; z-index: 59; inset: 0 auto 0 0; width: min(320px, 86vw); padding: 20px 16px 20px 44px; overflow-y: auto; background: #fff; color: #1C1C1E; box-shadow: 0 0 40px rgba(20, 33, 61, .25); font: 400 13px/22px Vazirmatn, sans-serif; }
+.demo-list h4 { margin: 14px 0 6px; font-size: 12px; color: #5B6170; }
+.demo-list a { display: inline-block; margin: 0 0 6px 6px; padding: 4px 10px; border: 1px solid #D5D5D8; border-radius: 8px; color: inherit; text-decoration: none; }
+.demo-list a.on { background: #14213D; color: #fff; }

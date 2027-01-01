@@ -1,0 +1,2997 @@
+/* Rosha patient chat: components, motion, desktop layout. Tokens are in tokens.css; page-level additions in page.css. */
+.rosha {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  direction: rtl;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+}
+
+.rosha * {
+  box-sizing: border-box;
+}
+
+:where(.rosha) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.rosha button:focus-visible,
+.rosha input:focus-visible {
+  outline: 2px solid #0C8F87;
+  outline-offset: 2px;
+}
+
+.rosha h1,
+.rosha h2,
+.rosha h3,
+.rosha p {
+  margin: 0;
+}
+
+.rosha svg {
+  flex: none;
+}
+
+.rosha .ai {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font: 800 11px/18px system-ui,sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg,#2F6FED,#14213D);
+  direction: ltr;
+  flex: none;
+}
+
+.rosha .hn {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--head);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rosha .hs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.rosha .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g500);
+  flex: none;
+}
+
+.rosha.is-human .dot {
+  background: var(--a500);
+}
+
+.rosha .sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ctl) !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--head) !important;
+  flex: none;
+  transition: background .16s var(--e),transform .1s var(--e);
+}
+
+.rosha .sec:active {
+  transform: scale(.97);
+}
+
+.rosha.is-human .sec {
+  background: var(--a50);
+  border-color: var(--a700) !important;
+  color: var(--a700) !important;
+}
+
+.rosha .ib {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--head) !important;
+  flex: none;
+  transition: background .16s var(--e);
+}
+
+.rosha .day {
+  align-self: center;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.rosha .row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: rise .36s var(--spring) both;
+}
+
+.rosha .row.u {
+  align-items: flex-end;
+}
+
+.rosha .who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+
+.rosha .b {
+  max-width: 84%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.rosha .row.r .b {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-start-start-radius: 6px;
+}
+
+.rosha .row.u .b {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-end-end-radius: 6px;
+}
+
+.rosha .src {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--rosha-t);
+  margin-top: 4px;
+}
+
+.rosha .sys {
+  align-self: center;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  padding: 3px 12px;
+  border: 1px dashed var(--ctl);
+  border-radius: 999px;
+  margin: 4px 0;
+  text-align: center;
+  animation: rise .36s var(--e) both;
+}
+
+.rosha .typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  padding: 6px 2px;
+  animation: rise .24s var(--e) both;
+}
+
+.rosha .scan {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  position: relative;
+}
+
+.rosha .scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: 3px;
+  background: var(--rosha);
+  animation: scan 1.1s var(--e) infinite;
+}
+
+.rosha .caret {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--rosha);
+  vertical-align: -3px;
+  margin-inline-start: 3px;
+  animation: blink 1s steps(2) infinite;
+}
+
+.rosha .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head) !important;
+  transition: transform .1s var(--e),border-color .16s var(--e);
+}
+
+.rosha .chip:active {
+  transform: scale(.97);
+}
+
+.rosha .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .1s var(--e),background .16s var(--e);
+}
+
+.rosha .btn:active {
+  transform: scale(.98);
+}
+
+.rosha .btn.ghost {
+  background: transparent !important;
+  color: var(--head) !important;
+  border: 1px solid var(--ctl) !important;
+}
+
+.rosha .btn.sm {
+  height: 44px;
+  font-size: 14px;
+}
+
+.rosha h3 {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--head);
+}
+
+.rosha .sample {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--a700);
+  background: var(--a50);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.rosha .kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.rosha .kv>span {
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.rosha .kv>b {
+  font-weight: 600;
+  color: var(--text);
+  text-align: end;
+}
+
+.rosha .sep {
+  height: 1px;
+  background: var(--line);
+}
+
+.rosha .amount {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .tag.ok {
+  color: var(--g700);
+  background: var(--g50);
+}
+
+.rosha .tag.warn {
+  color: var(--a700);
+  background: var(--a50);
+}
+
+.rosha .stile:active {
+  transform: scale(.98);
+}
+
+.rosha .stile .t {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .sgrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.rosha .stile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 10px 4px;
+  border-radius: 14px;
+  border: 1px solid var(--line) !important;
+  background: var(--subtle) !important;
+  transition: transform .1s var(--e),border-color .16s var(--e);
+}
+
+.rosha .stile span {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.rosha .stile b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rosha .link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head) !important;
+  min-height: 44px;
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rosha .acts {
+  display: flex;
+  gap: 8px;
+}
+
+.rosha .acts .btn:first-child {
+  flex: 1;
+}
+
+.rosha .composer {
+  border-radius: 22px;
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rosha .inp {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  padding: 0 4px;
+  height: 28px;
+  text-align: start;
+}
+
+.rosha .inp::placeholder {
+  color: var(--text2);
+}
+
+.rosha .tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rosha .voice {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff !important;
+  background: conic-gradient(from 210deg,#2F6FED,#14213D,#1F6F73,#2F6FED) !important;
+  margin-inline-start: auto;
+  transition: transform .16s var(--spring);
+}
+
+.rosha .voice:active {
+  transform: scale(.92);
+}
+
+.rosha .power {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text2);
+  text-align: center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.98);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(120%);
+  }
+  to {
+    transform: translateX(-260%);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .rosha *,
+  .rosha *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rosha .sec:hover {
+    background: var(--hover);
+  }
+  .rosha .ib:hover {
+    background: var(--hover);
+  }
+  .rosha .chip:hover {
+    border-color: var(--ink) !important;
+  }
+  .rosha .btn:hover {
+    background: var(--ink-h) !important;
+  }
+  .rosha .btn.ghost:hover {
+    background: var(--hover) !important;
+  }
+  .rosha .stile:hover {
+    border-color: var(--ink) !important;
+  }
+}
+
+.rosha {
+  display: flex;
+  flex-direction: column;
+}
+
+.rosha .g2 {
+  background: var(--g2);
+  border: 1px solid var(--g2b);
+  box-shadow: var(--g2s);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .rosha .g2 {
+    background: var(--glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency:reduce) {
+  .rosha .g2 {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-solid);
+  }
+}
+
+.rosha.lite .g2,
+.rosha.lite.is-desktop .conv {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--glass-solid);
+}
+
+.rosha .au {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--base);
+  transition: background .5s var(--e);
+}
+
+.rosha .au i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: opacity .6s var(--e);
+}
+
+.rosha:not(.at-start) .au i {
+  opacity: .4;
+}
+
+.rosha .au i:nth-child(1) {
+  width: 135%;
+  top: -36%;
+  inset-inline-start: -48%;
+  background: radial-gradient(closest-side,var(--h3),transparent);
+}
+
+.rosha .au i:nth-child(2) {
+  width: 115%;
+  top: -30%;
+  inset-inline-end: -50%;
+  background: radial-gradient(closest-side,var(--h1),transparent);
+}
+
+.rosha .au i:nth-child(3) {
+  width: 105%;
+  top: 8%;
+  inset-inline-start: -12%;
+  background: radial-gradient(closest-side,var(--h2),transparent);
+}
+
+.rosha.is-desktop .au i:nth-child(1) {
+  width: 62%;
+  top: -60%;
+  inset-inline-start: -6%;
+}
+
+.rosha.is-desktop .au i:nth-child(2) {
+  width: 56%;
+  top: -52%;
+  inset-inline-end: -10%;
+}
+
+.rosha.is-desktop .au i:nth-child(3) {
+  width: 48%;
+  top: -8%;
+  inset-inline-start: 34%;
+}
+
+.rosha .orb {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient(from 0deg,#2F6FED,#39D3CB,#D5E2FA,#14213D,#2F6FED);
+}
+
+.rosha .orb::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%,rgba(255,255,255,.95),rgba(255,255,255,.2) 46%,transparent 70%),conic-gradient(from 180deg,#14213D,#2F6FED,#1F6F73,#14213D);
+}
+
+.rosha .orb.sm {
+  width: 16px;
+  height: 16px;
+  box-shadow: none;
+}
+
+.rosha .orb.sm::before {
+  inset: 1.5px;
+}
+
+.rosha .orb.xl {
+  width: 72px;
+  height: 72px;
+}
+
+.rosha .orb.xl::before {
+  inset: 4px;
+}
+
+.rosha.is-busy .orb {
+  animation: spin 1.6s linear infinite,breathe 1.2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1.06;
+  }
+}
+
+.rosha .conv {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.rosha .bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 15;
+  height: 64px;
+  padding: 8px 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rosha .bar .id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rosha .sec {
+  position: relative;
+  background: var(--faux);
+  border-color: var(--g2b) !important;
+  box-shadow: inset 0 1px 0 var(--hl);
+}
+
+.rosha.is-human .sec {
+  background: var(--a50);
+}
+
+.rosha.is-human .sec::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--a500);
+  animation: ringout 1.6s var(--e) infinite;
+}
+
+.rosha .menu {
+  position: absolute;
+  top: 58px;
+  inset-inline-start: 12px;
+  z-index: 30;
+  min-width: 210px;
+  border-radius: 18px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top right;
+  animation: menu .28s var(--spring) both;
+}
+
+.rosha .mi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head);
+  transition: background .16s var(--e);
+}
+
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: scale(.86) translateY(-8px);
+  }
+}
+
+.rosha .thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 100px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom,transparent 72px,#000 100px,#000 calc(100% - 18px),transparent);
+  mask-image: linear-gradient(to bottom,transparent 72px,#000 100px,#000 calc(100% - 18px),transparent);
+}
+
+.rosha.is-mobile .thread:has(.hero) {
+  justify-content: center;
+  padding-top: 72px;
+}
+
+.rosha .hero {
+  padding: 6px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rosha .me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text2);
+  animation: rise .5s var(--spring) both;
+}
+
+.rosha .hero h1 {
+  font-size: 30px;
+  line-height: 42px;
+  font-weight: 900;
+  color: var(--head);
+}
+
+.rosha h1 span {
+  display: inline-block;
+  white-space: pre;
+  animation: word .6s var(--e) both;
+}
+
+.rosha h1 span:nth-child(2) {
+  animation-delay: .07s;
+}
+
+.rosha h1 span:nth-child(3) {
+  animation-delay: .14s;
+}
+
+.rosha h1 span:nth-child(4) {
+  animation-delay: .21s;
+}
+
+.rosha .hero p {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--text2);
+  animation: rise .5s .22s var(--e) both;
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rosha .cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  background: #14213D !important;
+  color: #fff !important;
+  animation: rise .5s .3s var(--spring) both;
+  transition: transform .16s var(--e),box-shadow .24s var(--e);
+}
+
+.rosha .cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 130% at 0% 0%,rgba(31,111,115,.95),transparent 66%),radial-gradient(60% 90% at 100% 115%,rgba(47,111,237,.42),transparent 70%);
+}
+
+.rosha .cta>* {
+  position: relative;
+}
+
+.rosha .cta .tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rosha .cta b {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.rosha .cta small {
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(255,255,255,.9);
+}
+
+.rosha .cta .go {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #14213D;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform .28s var(--spring);
+}
+
+.rosha .cta:active {
+  transform: scale(.98);
+}
+
+.rosha .bento {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+
+.rosha .bt {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--faux) !important;
+  border: 1px solid var(--g2b) !important;
+  box-shadow: inset 0 1px 0 var(--hl);
+  color: var(--head) !important;
+  min-height: 86px;
+  animation: rise .5s var(--spring) both;
+  transition: transform .2s var(--e),box-shadow .24s var(--e);
+}
+
+.rosha .bt:nth-child(1) {
+  animation-delay: .36s;
+}
+
+.rosha .bt:nth-child(2) {
+  animation-delay: .42s;
+}
+
+.rosha .bt:nth-child(3) {
+  animation-delay: .48s;
+}
+
+.rosha .bt:nth-child(4) {
+  animation-delay: .54s;
+}
+
+.rosha .bt>* {
+  position: relative;
+}
+
+.rosha .bt svg {
+  margin-bottom: 6px;
+  transition: transform .28s var(--spring);
+}
+
+.rosha .bt b {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.rosha .bt i {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.rosha .bt:active {
+  transform: scale(.97);
+}
+
+.rosha .row.r .b {
+  background: none;
+  border: 0;
+  padding: 0;
+  max-width: 94%;
+  border-radius: 0;
+}
+
+.rosha .row,
+.rosha .sys {
+  animation: none;
+}
+
+.rosha .row.in {
+  animation: rise .36s var(--spring) both;
+}
+
+.rosha .sys.in {
+  animation: rise .36s var(--e) both;
+}
+
+.rosha .row.u {
+  transform-origin: bottom left;
+}
+
+.rosha .row.u.in {
+  animation: send .45s var(--spring) both;
+}
+
+.rosha .row.r+.row.u,
+.rosha .row.u+.row.r,
+.rosha .sys+.row,
+.rosha .row+.sys {
+  margin-top: 8px;
+}
+
+.rosha .row.u .b {
+  border-radius: 20px;
+  border-end-end-radius: 6px;
+  padding: 9px 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+@keyframes send {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.84);
+  }
+}
+
+.rosha .w {
+  display: inline-block;
+  white-space: pre;
+  animation: wordin .34s var(--e) both;
+}
+
+@keyframes wordin {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.rosha .chip {
+  border-radius: 12px;
+  background: var(--faux) !important;
+  border-color: var(--g2b) !important;
+  box-shadow: inset 0 1px 0 var(--hl);
+  animation: rise .42s var(--spring) both;
+}
+
+.rosha .chip:nth-child(2) {
+  animation-delay: .06s;
+}
+
+.rosha .chip:nth-child(3) {
+  animation-delay: .12s;
+}
+
+.rosha .fabw {
+  position: relative;
+  height: 0;
+  z-index: 12;
+}
+
+.rosha .fab {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--head) !important;
+  animation: pop .3s var(--spring) both;
+}
+
+.rosha .dock {
+  flex: none;
+  position: relative;
+  z-index: 11;
+  padding: 0 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rosha .composer {
+  border-radius: 24px;
+  transition: box-shadow .24s var(--e),border-color .24s var(--e);
+}
+
+.rosha .composer:focus-within {
+  border-color: var(--rosha);
+  box-shadow: var(--g2s),0 0 0 4px rgba(47,111,237,.16);
+}
+
+.rosha .inp:focus-visible {
+  outline: none;
+}
+
+.rosha .voice,
+.rosha .send {
+  border-radius: 50%;
+  animation: pop .3s var(--spring) both;
+}
+
+.rosha .send {
+  width: 40px;
+  height: 40px;
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  display: grid;
+  place-items: center;
+  margin-inline-start: auto;
+  transition: transform .16s var(--spring);
+}
+
+.rosha .send:active {
+  transform: scale(.9);
+}
+
+.rosha.is-mobile.has-sheet .composer {
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 999px;
+}
+
+.rosha.is-mobile.has-sheet .inp {
+  flex: 1;
+  height: 40px;
+  padding-inline-start: 12px;
+}
+
+.rosha.is-mobile.has-sheet .tools .ib,
+.rosha.is-mobile.has-sheet .power {
+  display: none;
+}
+
+.rosha .sheet {
+  flex: none;
+  position: relative;
+  z-index: 10;
+  margin: 0 8px 8px;
+  border-radius: 28px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: sheetup .55s var(--spring) both;
+}
+
+@keyframes sheetup {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+.rosha .grab {
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ctl);
+  opacity: .5;
+  margin: 2px auto 0;
+}
+
+.rosha .sh-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 0;
+}
+
+.rosha .steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.rosha .st {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: color .36s var(--e);
+}
+
+.rosha .st::before {
+  content: "";
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ctl);
+  opacity: .3;
+}
+
+.rosha .st.on {
+  color: var(--head);
+  font-weight: 600;
+}
+
+.rosha .st.on::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: right;
+  animation: fill .6s var(--e) both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.rosha .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: swap .45s var(--e) both;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+  }
+}
+
+.rosha .stile {
+  position: relative;
+  padding: 12px 4px;
+  border-radius: 16px;
+  gap: 1px;
+  animation: rise .42s var(--spring) both;
+  transition: transform .2s var(--spring),background .2s var(--e),opacity .2s var(--e);
+}
+
+.rosha .stile:nth-child(2) {
+  animation-delay: .06s;
+}
+
+.rosha .stile:nth-child(3) {
+  animation-delay: .12s;
+}
+
+.rosha .stile .t {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.rosha .stile.on {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  transform: scale(1.04);
+}
+
+.rosha .stile.on span,
+.rosha .stile.on b {
+  color: var(--on-ink);
+}
+
+.rosha .stile.off {
+  opacity: .38;
+}
+
+.rosha .ck {
+  position: absolute;
+  top: -7px;
+  inset-inline-end: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--g500);
+  display: none;
+  place-items: center;
+}
+
+.rosha .stile.on .ck {
+  display: grid;
+  animation: pop .3s var(--spring) both;
+}
+
+.rosha .pickrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--head);
+}
+
+.rosha .pickrow>span {
+  flex: 1;
+  min-width: 0;
+}
+
+.rosha .pickrow button {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rosha-t) !important;
+  min-height: 32px;
+  padding: 0 4px;
+}
+
+.rosha .holdrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text2);
+}
+
+.rosha .holdrow b {
+  margin-inline-start: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--a700);
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .ring {
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+  flex: none;
+}
+
+.rosha .ring circle {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.rosha .ring .tr {
+  stroke: var(--line);
+}
+
+.rosha .ring .pg {
+  stroke: var(--a500);
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.rosha .btn .sp {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(128,128,128,.4);
+  border-top-color: currentColor;
+  animation: spin 0.8s linear infinite;
+}
+
+.rosha .btn.is-load {
+  pointer-events: none;
+}
+
+.rosha .okbig {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--g50);
+  color: var(--g700);
+  display: grid;
+  place-items: center;
+  flex: none;
+  animation: pop .5s var(--spring) both;
+}
+
+.rosha .okbig::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--g500);
+  opacity: 0;
+  animation: ringout .9s .2s var(--e) both;
+}
+
+.rosha .okbig path {
+  stroke-dasharray: 24;
+  animation: draw .5s .28s var(--e) both;
+}
+
+@keyframes ringout {
+  from {
+    opacity: .7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+.rosha .digits {
+  display: flex;
+  gap: 6px;
+  direction: ltr;
+}
+
+.rosha .dg {
+  width: 36px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--head);
+  animation: rise .42s var(--spring) both;
+}
+
+.rosha .dg:nth-child(1) {
+  animation-delay: .3s;
+}
+
+.rosha .dg:nth-child(2) {
+  animation-delay: .35s;
+}
+
+.rosha .dg:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.rosha .dg:nth-child(4) {
+  animation-delay: .45s;
+}
+
+.rosha .dg:nth-child(5) {
+  animation-delay: .5s;
+}
+
+.rosha .dg:nth-child(6) {
+  animation-delay: .55s;
+}
+
+.rosha.is-desktop {
+  display: block;
+}
+
+.rosha.is-desktop .conv {
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-start: 16px;
+  width: 480px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--g2);
+  border: 1px solid var(--g2b);
+  box-shadow: var(--g2s);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+
+.rosha.is-desktop .thread {
+  padding-bottom: 156px;
+}
+
+.rosha.is-desktop .dock {
+  position: absolute;
+  inset-inline-start: 28px;
+  bottom: 26px;
+  width: 456px;
+  padding: 0;
+  z-index: 16;
+}
+
+.rosha.is-desktop .composer {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--surface);
+}
+
+.rosha.is-desktop .fab {
+  bottom: 150px;
+}
+
+.rosha .work {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 512px 0;
+  padding: 0 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity .42s var(--e),transform .42s var(--e),filter .42s var(--e);
+}
+
+.rosha .work h1 {
+  font-size: 56px;
+  line-height: 78px;
+  font-weight: 900;
+  color: var(--head);
+}
+
+.rosha .work p {
+  font-size: 17px;
+  line-height: 30px;
+  color: var(--text2);
+  max-width: 540px;
+  animation: rise .5s .25s var(--e) both;
+}
+
+.rosha .work .cta {
+  margin-top: 14px;
+  padding: 22px 24px;
+  border-radius: 24px;
+}
+
+.rosha .work .cta b {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.rosha .work .cta small {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.rosha .work .cta .go {
+  width: 52px;
+  height: 52px;
+}
+
+.rosha .work .bento {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+
+.rosha .work .bt {
+  min-height: 116px;
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.rosha.is-desktop.has-sheet .work {
+  opacity: 0;
+  transform: scale(.97);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.rosha.is-desktop .sheet {
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;
+  height: fit-content;
+  inset-inline-end: calc((100% - 512px)/2 - 280px);
+  width: 560px;
+  margin-inline: 0;
+  padding: 12px;
+  animation: pop .5s var(--spring) both;
+}
+
+.rosha.is-desktop .grab {
+  display: none;
+}
+
+.rosha .raised {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--over);
+}
+
+.rosha .hero h1 {
+  font-size: 24px;
+  line-height: 34px;
+}
+
+.rosha .work h1 {
+  font-size: 40px;
+  line-height: 56px;
+}
+
+.rosha .work p {
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.rosha .hn {
+  font-size: 14px;
+}
+
+.rosha h3 {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.rosha .me,
+.rosha .holdrow {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.rosha .cta b {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.rosha .work .cta b {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.rosha .sec {
+  font-size: 14px;
+  height: 44px;
+}
+
+.rosha .src,
+.rosha .power,
+.rosha .sample {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.rosha .stile .t {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.rosha .pickrow button {
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.rosha .chip {
+  min-height: 44px;
+}
+
+.rosha .ib,
+.rosha .voice,
+.rosha .send,
+.rosha .fab {
+  width: 44px;
+  height: 44px;
+}
+
+.rosha .inp {
+  display: block;
+  resize: none;
+  height: 28px;
+  max-height: 132px;
+  line-height: 26px;
+  overflow-y: auto;
+  font-size: 16px;
+  scrollbar-width: none;
+}
+
+.rosha.is-desktop .inp {
+  font-size: 15px;
+}
+
+.rosha .inp::placeholder {
+  font-size: 14px;
+}
+
+.rosha.is-mobile.has-sheet .inp {
+  height: 44px;
+  padding-block: 9px;
+}
+
+.rosha .dock {
+  padding-bottom: max(8px,env(safe-area-inset-bottom));
+}
+
+.rosha .pickrow,
+.rosha .stile {
+  border-radius: 10px;
+}
+
+.rosha.is-desktop .panel {
+  border-radius: 16px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .rosha.rosha .in,
+  .rosha.rosha .panel,
+  .rosha.rosha .sheet,
+  .rosha.rosha .menu,
+  .rosha.rosha .typing {
+    animation: fade .16s linear both !important;
+  }
+}
+
+@media (prefers-contrast:more) {
+  .rosha {
+    --line: #7F8490;
+    --text2: #3A4A5C;
+    --g2: var(--glass-solid);
+    --faux: var(--surface);
+  }
+  .rosha.t-dark {
+    --line: #8A93A8;
+    --text2: #D5DAE6;
+  }
+  .rosha .g2,
+  .rosha.is-desktop .conv {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.rosha {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rosha button {
+  touch-action: manipulation;
+}
+
+.rosha .thread {
+  overscroll-behavior: contain;
+}
+
+.rosha .bt,
+.rosha .cta,
+.rosha .chip,
+.rosha .stile,
+.rosha .btn,
+.rosha .ib,
+.rosha .sec,
+.rosha .voice,
+.rosha .send,
+.rosha .digits {
+  transition: transform .3s var(--spring),background-color .2s var(--e),opacity .2s var(--e),box-shadow .24s var(--e);
+}
+
+.rosha .bt:active,
+.rosha .cta:active,
+.rosha .chip:active,
+.rosha .stile:active,
+.rosha .btn:active,
+.rosha .ib:active,
+.rosha .sec:active,
+.rosha .voice:active,
+.rosha .send:active,
+.rosha .digits:active {
+  transition-duration: .08s;
+}
+
+.rosha .bt:active {
+  transform: scale(.96);
+  background: var(--surface) !important;
+}
+
+.rosha .bt:active svg {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.rosha .cta:active {
+  transform: scale(.975);
+}
+
+.rosha .cta:active .go {
+  transform: translateX(-6px);
+}
+
+.rosha .chip:active,
+.rosha .stile:active {
+  transform: scale(.95);
+}
+
+.rosha .btn:active {
+  transform: scale(.97);
+}
+
+.rosha .ib:active,
+.rosha .sec:active,
+.rosha .voice:active,
+.rosha .send:active {
+  transform: scale(.9);
+}
+
+.rosha .mi:active {
+  background: var(--hover);
+}
+
+.rosha .digits:active {
+  transform: scale(.97);
+}
+
+.rosha .bt.picked {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--on-ink) !important;
+  transform: scale(1.03);
+}
+
+.rosha .bt.picked i {
+  color: var(--on-ink);
+  opacity: .8;
+}
+
+.rosha .bt.dim,
+.rosha .chip.dim,
+.rosha .cta.dim {
+  opacity: .35;
+}
+
+.rosha .cta.picked {
+  transform: scale(1.02);
+}
+
+.rosha .cta.picked .go {
+  transform: translateX(-8px);
+}
+
+.rosha .chip.pri,
+.rosha .chip.picked {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--on-ink) !important;
+}
+
+.rosha .chip.picked {
+  transform: scale(1.04);
+}
+
+.rosha .rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 12px;
+  margin-inline: -12px;
+  -webkit-mask-image: linear-gradient(to left,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+  mask-image: linear-gradient(to left,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+}
+
+.rosha .rail .chip {
+  flex: none;
+  animation: slidein .45s var(--spring) both;
+}
+
+.rosha .rail .chip:nth-child(2) {
+  animation-delay: .06s;
+}
+
+.rosha .rail .chip:nth-child(3) {
+  animation-delay: .12s;
+}
+
+@keyframes slidein {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.rosha.is-desktop .thread {
+  padding-bottom: 212px;
+}
+
+.rosha .src {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--faux);
+}
+
+.rosha .dot {
+  position: relative;
+}
+
+.rosha .dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 2.6s var(--e) infinite;
+}
+
+.rosha.lite .dot::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ping {
+  from {
+    opacity: .55;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.rosha .sh-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: none;
+  cursor: grab;
+  padding-bottom: 2px;
+}
+
+.rosha .sheet.mini .panel {
+  display: none;
+}
+
+.rosha .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--head);
+}
+
+.rosha.is-desktop .sh-top {
+  cursor: default;
+  touch-action: auto;
+}
+
+.rosha .digits {
+  background: none;
+}
+
+.rosha.at-start .au i:nth-child(1) {
+  animation: flow1 14s ease-in-out infinite alternate;
+}
+
+.rosha.at-start .au i:nth-child(2) {
+  animation: flow2 18s ease-in-out infinite alternate;
+}
+
+.rosha.at-start .au i:nth-child(3) {
+  animation: flow3 22s ease-in-out infinite alternate;
+}
+
+@keyframes flow1 {
+  to {
+    transform: translate3d(-16%,10%,0) scale(1.16);
+  }
+}
+
+@keyframes flow2 {
+  to {
+    transform: translate3d(18%,14%,0) scale(.88);
+  }
+}
+
+@keyframes flow3 {
+  to {
+    transform: translate3d(-12%,-16%,0) scale(1.2);
+  }
+}
+
+.rosha .orb {
+  animation: spin 12s linear infinite,breathe 4.5s ease-in-out infinite;
+}
+
+.rosha .orb:not(.sm) {
+  animation: spin 12s linear infinite,breathe 4.5s ease-in-out infinite,halo 3.2s var(--e) infinite;
+}
+
+.rosha.is-busy .orb {
+  animation: spin 1.6s linear infinite,breathe 1.2s ease-in-out infinite;
+}
+
+@keyframes halo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47,111,237,.30);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgba(47,111,237,0);
+  }
+}
+
+.rosha .cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,transparent 40%,rgba(255,255,255,.2) 50%,transparent 60%);
+  transform: translateX(-130%);
+  animation: sheen 4.8s 1.2s var(--e) infinite;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(130%);
+  }
+  34%,
+  100% {
+    transform: translateX(-130%);
+  }
+}
+
+.rosha.at-start .cta .go svg {
+  animation: nudge 2.8s 1.5s var(--e) infinite;
+}
+
+@keyframes nudge {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: translateX(-5px);
+  }
+}
+
+.rosha .live {
+  display: inline-block;
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39D3CB;
+  margin-inline-end: 6px;
+  vertical-align: 1px;
+}
+
+.rosha .live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 2s var(--e) infinite;
+}
+
+.rosha.at-start .bt svg {
+  animation: bob 6.4s var(--e) infinite;
+}
+
+.rosha.at-start .bt:nth-child(1) svg {
+  animation-delay: 1.6s;
+}
+
+.rosha.at-start .bt:nth-child(2) svg {
+  animation-delay: 2s;
+}
+
+.rosha.at-start .bt:nth-child(3) svg {
+  animation-delay: 2.4s;
+}
+
+.rosha.at-start .bt:nth-child(4) svg {
+  animation-delay: 2.8s;
+}
+
+@keyframes bob {
+  0%,
+  9%,
+  100% {
+    transform: none;
+  }
+  4.5% {
+    transform: translateY(-4px) rotate(-7deg);
+  }
+}
+
+.rosha .eq {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 20px;
+}
+
+.rosha .eq i {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(.3);
+}
+
+.rosha .eq i:nth-child(2) {
+  transform: scaleY(.7);
+}
+
+.rosha .eq i:nth-child(3) {
+  transform: scaleY(1);
+}
+
+.rosha .eq i:nth-child(4) {
+  transform: scaleY(.5);
+}
+
+.rosha .eq i:nth-child(5) {
+  transform: scaleY(.8);
+}
+
+.rosha.at-start .eq i {
+  animation: eq 1.1s ease-in-out infinite alternate;
+}
+
+.rosha.at-start .eq i:nth-child(2) {
+  animation-delay: -.3s;
+}
+
+.rosha.at-start .eq i:nth-child(3) {
+  animation-delay: -.7s;
+}
+
+.rosha.at-start .eq i:nth-child(4) {
+  animation-delay: -.15s;
+}
+
+.rosha.at-start .eq i:nth-child(5) {
+  animation-delay: -.5s;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.rosha.lite .au i,
+.rosha.lite .orb,
+.rosha.lite .cta::after,
+.rosha.lite .cta .go svg,
+.rosha.lite .bt svg,
+.rosha.lite .eq i,
+.rosha.lite .live::after {
+  animation: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rosha .mi:hover {
+    background: var(--hover);
+  }
+  .rosha .cta:hover {
+    box-shadow: 0 14px 36px rgba(20,33,61,.3);
+  }
+  .rosha .cta:hover .go {
+    transform: translateX(-5px);
+  }
+  .rosha .bt:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--hl),0 10px 26px rgba(20,40,60,.12);
+  }
+  .rosha .bt:hover svg {
+    transform: scale(1.12) rotate(-6deg);
+  }
+  .rosha .chip:hover {
+    transform: translateY(-1px);
+  }
+  .rosha .cta:hover {
+    box-shadow: 0 10px 28px rgba(20,33,61,.22);
+  }
+}
+
+.rosha.st-wait .dot {
+  background: var(--a500);
+}
+
+.rosha.st-off .dot {
+  background: var(--ctl);
+}
+
+.rosha.st-off .dot::after {
+  animation: none;
+  opacity: 0;
+}
+
+.rosha.st-wait .sec::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--a500);
+  animation: ringout 1.6s var(--e) infinite;
+}
+
+.rosha .day {
+  margin: 6px 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  color: var(--text2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.rosha .day::before,
+.rosha .day::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.rosha .row.hu .b {
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: 10px;
+}
+
+.rosha .ul {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rosha .lks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 240px;
+}
+
+.rosha .lk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--faux);
+  border: 1px solid var(--g2b);
+  box-shadow: inset 0 1px 0 var(--hl);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head);
+  text-decoration: none;
+  transition: transform .3s var(--spring);
+}
+
+.rosha .lk:active {
+  transform: scale(.97);
+  transition-duration: .08s;
+}
+
+.rosha .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  max-width: 84%;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  text-align: start;
+}
+
+.rosha .meta.err {
+  color: var(--r700);
+}
+
+.rosha .retry {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.rosha .vb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 216px;
+  direction: ltr;
+}
+
+.rosha .pl {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--on-ink) !important;
+  color: var(--ink) !important;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.rosha .wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  flex: 1;
+}
+
+.rosha .wave i {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .75;
+  transform: scaleY(.3);
+}
+
+.rosha .wave i:nth-child(3n) {
+  transform: scaleY(.9);
+}
+
+.rosha .wave i:nth-child(4n+1) {
+  transform: scaleY(.55);
+}
+
+.rosha .wave i:nth-child(5n+2) {
+  transform: scaleY(.75);
+}
+
+.rosha .wave i:nth-child(7n) {
+  transform: scaleY(.4);
+}
+
+.rosha .wave.is-live i {
+  animation: eq .9s ease-in-out infinite alternate;
+}
+
+.rosha .wave.is-live i:nth-child(2n) {
+  animation-delay: -.35s;
+}
+
+.rosha .wave.is-live i:nth-child(3n) {
+  animation-delay: -.6s;
+}
+
+.rosha .wave.is-live i:nth-child(5n) {
+  animation-delay: -.15s;
+}
+
+.rosha .dur {
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 84%;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text2);
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.rosha .tr b {
+  font-weight: 600;
+}
+
+.rosha .fb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.rosha .fx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.rosha .fx b {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.rosha .fx i {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  opacity: .8;
+}
+
+.rosha .pbar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(128,128,128,.4);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.rosha .pbar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 1;
+  transition: width .3s var(--e);
+}
+
+.rosha .row.e {
+  width: 100%;
+}
+
+.rosha .emg {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--r50);
+  border: 1px solid var(--r700);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.rosha .emg h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--r700);
+  color: var(--on-r);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.rosha .emg p {
+  padding: 0 12px;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--emg);
+}
+
+.rosha .emg .btn {
+  margin: 0 12px;
+}
+
+.rosha .emg small {
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--emg);
+  opacity: .85;
+}
+
+.rosha .btn.danger {
+  background: var(--r700) !important;
+  color: var(--on-r) !important;
+}
+
+.rosha .skl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.rosha .sk {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--skel);
+  animation: skp 1.1s ease-in-out infinite alternate;
+}
+
+.rosha .sk.u {
+  align-self: flex-end;
+  height: 36px;
+  border-radius: 18px;
+}
+
+@keyframes skp {
+  from {
+    opacity: .45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rosha .steps.s4 {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+.rosha .panel {
+  max-height: 540px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rosha .panel.pb {
+  animation-name: swapb;
+}
+
+@keyframes swapb {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+  }
+}
+
+.rosha .al {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.rosha .al.info {
+  background: var(--b50);
+  color: var(--b700);
+}
+
+.rosha .al.warn {
+  background: var(--a50);
+  color: var(--a700);
+}
+
+.rosha .al.err {
+  background: var(--r50);
+  color: var(--r700);
+}
+
+.rosha .al.ok {
+  background: var(--g50);
+  color: var(--g700);
+}
+
+.rosha .okrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rosha .opts,
+.rosha .chks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rosha .opt,
+.rosha .ur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line) !important;
+  background: var(--subtle) !important;
+  color: var(--text) !important;
+  text-align: start;
+  transition: transform .3s var(--spring),background-color .2s var(--e),opacity .2s var(--e);
+}
+
+.rosha .opt:active {
+  transform: scale(.97);
+  transition-duration: .08s;
+}
+
+.rosha .ot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rosha .ot b {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--head);
+}
+
+.rosha .ot i {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.rosha .mk {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ctl);
+  flex: none;
+  transition: all .2s var(--e);
+}
+
+.rosha .opt.on {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  transform: scale(1.02);
+}
+
+.rosha .opt.on b,
+.rosha .opt.on i {
+  color: var(--on-ink);
+}
+
+.rosha .opt.on .mk {
+  border-color: var(--on-ink);
+  background: radial-gradient(circle,var(--on-ink) 42%,transparent 46%);
+}
+
+.rosha .opt.off {
+  opacity: .38;
+}
+
+.rosha .opt.ro {
+  cursor: default;
+}
+
+.rosha .opt.ro .mk {
+  display: none;
+}
+
+.rosha .opt.ro:active {
+  transform: none;
+}
+
+.rosha .stile.taken {
+  opacity: .5;
+  border-style: dashed !important;
+  pointer-events: none;
+}
+
+.rosha .stile.taken .t {
+  text-decoration: line-through;
+}
+
+.rosha .sgrid {
+  row-gap: 8px;
+}
+
+.rosha .flds {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.rosha .fld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rosha .fld.full {
+  grid-column: 1/-1;
+}
+
+.rosha .fld>span {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.rosha .fin {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ctl);
+  background: var(--surface);
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  text-align: start;
+  transition: border-color .16s var(--e),box-shadow .16s var(--e);
+}
+
+.rosha .fin:focus {
+  outline: none;
+  border-color: var(--rosha);
+  box-shadow: 0 0 0 3px rgba(47,111,237,.18);
+}
+
+.rosha .fin.ltr {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .fin.err {
+  border-color: var(--r700);
+}
+
+.rosha .fld em {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--r700);
+}
+
+.rosha .otp {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+}
+
+.rosha .ob {
+  width: 44px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid var(--ctl);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--head);
+  animation: rise .36s var(--spring) both;
+}
+
+.rosha .ob:nth-child(2) {
+  animation-delay: .03s;
+}
+
+.rosha .ob:nth-child(3) {
+  animation-delay: .06s;
+}
+
+.rosha .ob:nth-child(4) {
+  animation-delay: .09s;
+}
+
+.rosha .ob:nth-child(5) {
+  animation-delay: .12s;
+}
+
+.rosha .ob:nth-child(6) {
+  animation-delay: .15s;
+}
+
+.rosha .ob.cur {
+  border-color: var(--rosha);
+  box-shadow: 0 0 0 3px rgba(47,111,237,.18);
+}
+
+.rosha .ob.err {
+  border-color: var(--r700);
+  color: var(--r700);
+  animation: shake .4s var(--e) both;
+}
+
+.rosha .ob.dis {
+  opacity: .4;
+  background: var(--subtle);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.rosha .chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text) !important;
+  text-align: start;
+}
+
+.rosha .box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ctl);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  flex: none;
+  transition: all .2s var(--spring);
+}
+
+.rosha .box.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.rosha .chk:active .box {
+  transform: scale(.88);
+}
+
+.rosha .seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--hover,#F1F3F8);
+}
+
+.rosha .sg {
+  height: 38px;
+  border-radius: 8px;
+  text-align: center !important;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2,#5B6170) !important;
+  transition: background-color .2s,color .2s;
+}
+
+.rosha .sg.on {
+  background: var(--surface,#fff) !important;
+  color: var(--head,#14213D) !important;
+  box-shadow: 0 1px 2px rgba(9,37,66,.10);
+}
+
+.rosha .ur {
+  cursor: default;
+}
+
+.rosha .pt {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  text-align: center;
+}
+
+.rosha .acts {
+  flex-wrap: wrap;
+}
+
+.rosha .acts .btn {
+  flex: 1;
+}
+
+.rosha .acts .btn.ghost {
+  flex: 0 1 auto;
+}
+
+.rosha .acts .btn.ghost:only-child,
+.rosha .acts .btn.ghost+.btn.ghost,
+.rosha .acts .btn.ghost:first-child {
+  flex: 1;
+}
+
+.rosha .bn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+  animation: rise .36s var(--spring) both;
+}
+
+.rosha .bn.info {
+  background: var(--b50);
+  color: var(--b700);
+}
+
+.rosha .bn.warn {
+  background: var(--a50);
+  color: var(--a700);
+}
+
+.rosha .bn.err {
+  background: var(--r50);
+  color: var(--r700);
+}
+
+.rosha .lockbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.rosha .lockbar span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rosha .lockbar button {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--head) !important;
+}
+
+.rosha.is-mobile.has-sheet .lockbar+.power {
+  display: none;
+}
+
+.rosha .composer.rec,
+.rosha.is-mobile.has-sheet .composer.rec {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 999px;
+}
+
+.rosha .recdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--r500);
+  flex: none;
+  animation: blink 1s steps(2) infinite;
+}
+
+.rosha .rect {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r700);
+  font-variant-numeric: tabular-nums;
+}
+
+.rosha .rec .wave {
+  color: var(--r700);
+}
+
+.rosha .composer.dis {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.rosha .ib.micon {
+  background: var(--r50);
+  color: var(--r700) !important;
+}
+
+.rosha .voice.off {
+  opacity: .4;
+  filter: grayscale(1);
+}
+
+.rosha.is-desktop .lockbar,
+.rosha.is-desktop .rec {
+  background: var(--surface);
+}
+
+.rosha.is-desktop .bn {
+  box-shadow: var(--card);
+}

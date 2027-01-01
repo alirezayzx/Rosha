@@ -1,0 +1,89 @@
+/* Rosha chat tokens. LOCAL to the patient chat page: not part of the shared Nobexa design system.
+   Proposals that wait for approval: the night-blue dark theme, control radius 12, glass (--g2), the orb. */
+.rosha {
+  --font: Vazirmatn, Tahoma, sans-serif;
+}
+
+.rosha {
+  --bg: #F5F5F3;
+  --base: #F7F6F3;
+  --surface: #FFFFFF;
+  --subtle: #FAFAFA;
+  --text: #1C1C1E;
+  --head: #14213D;
+  --text2: #5B6170;
+  --line: #E3E3E6;
+  --ctl: #7F8490;
+  --ink: #14213D;
+  --ink-h: #0B1428;
+  --on-ink: #FFFFFF;
+  --hover: #F1F3F8;
+  --glass-solid: #FBFBFA;
+  --rosha: #2F6FED;
+  --rosha-t: #1D4593;
+  --g50: #E8F6EF;
+  --g500: #22A66F;
+  --g700: #17774F;
+  --a50: #FEF4E2;
+  --a500: #F4A62A;
+  --a700: #9A5B00;
+  --h1: #BFE7E0;
+  --h2: #FADCCB;
+  --h3: #D5E2FA;
+  --over: 0 12px 32px rgba(9,37,66,.14);
+  --card: 0 1px 2px rgba(9,37,66,.06),0 1px 1px rgba(9,37,66,.04);
+  --e: cubic-bezier(.2,0,0,1);
+  --spring: cubic-bezier(.34,1.36,.64,1);
+  --g2: linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.56));
+  --g2b: rgba(255,255,255,.88);
+  --g2s: inset 0 1px 0 rgba(255,255,255,.95),0 1px 1px rgba(20,40,60,.04),0 14px 44px rgba(20,40,60,.12);
+  --faux: rgba(255,255,255,.70);
+  --hl: rgba(255,255,255,.9);
+  --r50: #FCECEC;
+  --r500: #E45454;
+  --r700: #B83636;
+  --on-r: #FFFFFF;
+  --b50: #EAF2FB;
+  --b700: #1F64AD;
+  --emg: #5C1A1A;
+  --skel: #E3E3E6;
+}
+
+.rosha.t-dark {
+  --bg: #0B1428;
+  --base: #0B1428;
+  --surface: #16233F;
+  --subtle: #1B2A4A;
+  --text: #F2F2F7;
+  --head: #F2F2F7;
+  --text2: #AEB7CC;
+  --line: rgba(255,255,255,.12);
+  --ctl: #8A93A8;
+  --ink: #F2F2F7;
+  --ink-h: #FFFFFF;
+  --on-ink: #14213D;
+  --hover: rgba(255,255,255,.06);
+  --glass-solid: #16233F;
+  --rosha-t: #8FB2F6;
+  --g50: #0F2A1E;
+  --g700: #5FD39B;
+  --a50: #2E2210;
+  --a700: #F5B94A;
+  --h1: rgba(31,111,115,.55);
+  --h2: rgba(47,111,237,.20);
+  --h3: rgba(47,111,237,.28);
+  --over: 0 12px 32px rgba(0,0,0,.45);
+  --card: none;
+  --g2: linear-gradient(180deg,rgba(36,53,90,.80),rgba(20,33,61,.72));
+  --g2b: rgba(255,255,255,.11);
+  --g2s: inset 0 1px 0 rgba(255,255,255,.10),0 14px 44px rgba(0,0,0,.45);
+  --faux: rgba(29,44,77,.74);
+  --hl: rgba(255,255,255,.07);
+  --r50: #351616;
+  --r700: #FF8A84;
+  --on-r: #0B1428;
+  --b50: #10233A;
+  --b700: #7DB6F0;
+  --emg: #FFDAD7;
+  --skel: #2A3A5E;
+}
